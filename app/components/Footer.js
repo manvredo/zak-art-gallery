@@ -111,6 +111,13 @@ const Footer = () => {
           </div>
         </div>
 
+        {/* Withdrawal function required for online contracts (§ 356a BGB) */}
+        <div className="mt-10 text-center">
+          <Link href="/vertrag-widerrufen" className="inline-block px-5 py-2 border border-gray-900 text-sm text-gray-900 hover:bg-gray-900 hover:text-white transition">
+            {language === 'de' ? 'Vertrag widerrufen' : 'Withdraw from contract'}
+          </Link>
+        </div>
+
         {/* Copyright */}
         <div className="border-t border-gray-200 mt-8 pt-8 text-center text-sm text-gray-600">
           <p>{t.footer.rights}</p>

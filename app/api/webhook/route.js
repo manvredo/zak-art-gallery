@@ -4,6 +4,7 @@ import { createClient } from '@supabase/supabase-js';
 import { Resend } from 'resend';
 import { getStockInfo } from '@/app/lib/offers';
 import { createInvoicePdf } from '@/app/lib/invoice/createInvoicePdf';
+import { addressLines, confirmationEmail, escapeHtml, formatEuro, sendMail } from '@/app/lib/mail/orderEmails';
 
 const stripe = new Stripe(process.env.STRIPE_SECRET_KEY);
 const resend = new Resend(process.env.RESEND_API_KEY);
@@ -157,156 +158,55 @@ export async function POST(request) {
       // ======== EMAIL BENACHRICHTIGUNGEN ========
 
       const customerEmail = session.customer_details.email;
-      const customerName = session.customer_details.name;
-      const orderTotal = (session.amount_total / 100).toFixed(2);
-
-      // Build product list for email
-      let productList = '';
-      lineItems.data.forEach(item => {
-        productList += `
-          <tr>
-            <td style="padding: 10px; border-bottom: 1px solid #eee;">${item.description}</td>
-            <td style="padding: 10px; border-bottom: 1px solid #eee; text-align: center;">${item.quantity}</td>
-            <td style="padding: 10px; border-bottom: 1px solid #eee; text-align: right;">€${(item.amount_total / 100).toFixed(2)}</td>
-          </tr>
-        `;
-      });
-
+      const customerName = session.customer_details.name || '';
+      // The language the customer chose for the checkout
+      const language = session.locale === 'de' ? 'de' : 'en';
+      const shipping = session.collected_information?.shipping_details || session.shipping_details;
       const invoiceAttachment = await getInvoiceAttachment(session, lineItems.data);
+      const attachments = invoiceAttachment ? { attachments: [invoiceAttachment] } : {};
 
-      // Email an Kunden
-      const customerEmailContent = {
-        from: 'ZAK Fine Art <info@manfredzak.com>',
-        to: [customerEmail],
-        subject: 'Order Confirmation - ZAK Fine Art',
-        ...(invoiceAttachment && { attachments: [invoiceAttachment] }),
-        html: `
-          <!DOCTYPE html>
-          <html>
-            <head>
-              <meta charset="utf-8">
-              <style>
-                body { font-family: Arial, sans-serif; line-height: 1.6; color: #333; }
-                .container { max-width: 600px; margin: 0 auto; padding: 20px; }
-                .header { background: #1a1a1a; color: white; padding: 30px; text-align: center; }
-                .content { background: #f9f9f9; padding: 30px; }
-                .footer { text-align: center; padding: 20px; color: #666; font-size: 12px; }
-                table { width: 100%; border-collapse: collapse; margin: 20px 0; background: white; }
-              </style>
-            </head>
-            <body>
-              <div class="container">
-                <div class="header">
-                  <h1 style="margin: 0; font-weight: 300; letter-spacing: 2px;">ZAK FINE ART</h1>
-                </div>
-                
-                <div class="content">
-                  <h2 style="color: #1a1a1a; font-weight: 300;">Thank you for your order!</h2>
-                  
-                  <p>Dear ${customerName},</p>
-                  
-                  <p>Thank you for your purchase at ZAK Fine Art. Your order has been confirmed and will be carefully packaged and shipped within 2-3 business days.</p>
-                  
-                  <h3 style="margin-top: 30px;">Order Details</h3>
-                  
-                  <table>
-                    <thead>
-                      <tr style="background: #f0f0f0;">
-                        <th style="padding: 10px; text-align: left;">Product</th>
-                        <th style="padding: 10px; text-align: center;">Quantity</th>
-                        <th style="padding: 10px; text-align: right;">Price</th>
-                      </tr>
-                    </thead>
-                    <tbody>
-                      ${productList}
-                      <tr>
-                        <td colspan="2" style="padding: 15px; text-align: right; font-weight: bold;">Total:</td>
-                        <td style="padding: 15px; text-align: right; font-weight: bold; font-size: 18px;">€${orderTotal}</td>
-                      </tr>
-                    </tbody>
-                  </table>
-
-                  ${invoiceAttachment ? '<p>Your invoice is attached to this email as a PDF.</p>' : ''}
-
-                  <div style="background: #e8f5e9; border-left: 4px solid #4caf50; padding: 15px; margin: 20px 0;">
-                    <h4 style="margin: 0 0 10px 0;">What happens next?</h4>
-                    <ul style="margin: 0; padding-left: 20px;">
-                      <li>You will receive shipping confirmation with tracking information</li>
-                      <li>Your artwork is insured during transport</li>
-                      <li>Expected delivery: 5-7 business days</li>
-                    </ul>
-                  </div>
-                  
-                  <p>If you have any questions, please contact us at <a href="mailto:info@manfredzak.com">info@manfredzak.com</a></p>
-
-                  <p>Best regards,<br>
-                  <strong>ZAK Fine Art Team</strong></p>
-                </div>
-
-                <div class="footer">
-                  <p>ZAK Fine Art | Rudolf-Breitscheid-Str. 24 | 17326 Brüssow | Germany</p>
-                  <p>
-                    <a href="https://www.manfredzak.com/terms">Terms of Service</a>
-                    &nbsp;·&nbsp;
-                    <a href="https://www.manfredzak.com/withdrawal">Right of Withdrawal</a>
-                  </p>
-                  <p>© 2026 ZAK Fine Art. All rights reserved.</p>
-                </div>
-              </div>
-            </body>
-          </html>
-        `
-      };
+      // Each mail on its own: a bad customer address must not stop yours.
+      let customerMailError = null;
+      try {
+        await sendMail(resend, {
+          to: [customerEmail],
+          replyTo: 'info@manfredzak.com',
+          ...confirmationEmail({
+            language,
+            name: customerName,
+            items: lineItems.data,
+            total: session.amount_total,
+            shipping,
+            hasInvoice: Boolean(invoiceAttachment),
+          }),
+          ...attachments,
+        });
+      } catch (emailError) {
+        customerMailError = emailError.message;
+        console.error('Error sending confirmation email:', emailError);
+      }
 
       // Email an dich (Admin)
-      const adminEmailContent = {
-        from: 'ZAK Fine Art <info@manfredzak.com>',
-        to: [process.env.EMAIL_TO || 'info@manfredzak.com'],
-        subject: `🎨 New Order - ${customerName}`,
-        ...(invoiceAttachment && { attachments: [invoiceAttachment] }),
-        html: `
-          <!DOCTYPE html>
-          <html>
-            <body style="font-family: Arial, sans-serif; padding: 20px;">
-              <h2>🎨 New Order Received!</h2>
-              
-              <h3>Customer Information</h3>
-              <p><strong>Name:</strong> ${customerName}</p>
-              <p><strong>Email:</strong> ${customerEmail}</p>
-              <p><strong>Total:</strong> €${orderTotal}</p>
-              
-              <h3>Order Items</h3>
-              <table style="width: 100%; border-collapse: collapse;">
-                <thead>
-                  <tr style="background: #f0f0f0;">
-                    <th style="padding: 10px; text-align: left;">Product</th>
-                    <th style="padding: 10px; text-align: center;">Qty</th>
-                    <th style="padding: 10px; text-align: right;">Price</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  ${productList}
-                </tbody>
-              </table>
-              
-              <p style="background: #fff3cd; padding: 15px; border-radius: 4px;">
-                <strong>⚠️ Action Required:</strong> Process this order and arrange shipping within 2-3 business days.
-              </p>
-              
-              <p><a href="https://dashboard.stripe.com/payments/${session.payment_intent}" style="background: #1a1a1a; color: white; padding: 10px 20px; text-decoration: none; display: inline-block;">View in Stripe Dashboard</a></p>
-            </body>
-          </html>
-        `
-      };
-
-      // Sende Emails via Resend
+      const itemList = lineItems.data
+        .map((item) => `<li>${escapeHtml(item.description)} × ${item.quantity}: ${formatEuro(item.amount_total, 'de')}</li>`)
+        .join('');
       try {
-        await resend.emails.send(customerEmailContent);
-        await resend.emails.send(adminEmailContent);
-        console.log('Order confirmation emails sent successfully via Resend');
+        await sendMail(resend, {
+          to: [process.env.EMAIL_TO || 'info@manfredzak.com'],
+          subject: `🎨 Neue Bestellung - ${customerName}`,
+          html: `<div style="font-family:Arial,sans-serif;">
+            <h2>Neue Bestellung</h2>
+            ${customerMailError ? `<p style="background:#fde2e2;padding:12px;"><strong>Achtung: Die Bestätigung an den Käufer ging NICHT raus.</strong><br>${escapeHtml(customerMailError)}</p>` : ''}
+            <p><strong>${escapeHtml(customerName)}</strong><br>${escapeHtml(customerEmail)}</p>
+            <p><strong>Lieferadresse</strong><br>${addressLines(shipping).map(escapeHtml).join('<br>') || 'keine angegeben'}</p>
+            <ul>${itemList}</ul>
+            <p><strong>Gesamt: ${formatEuro(session.amount_total, 'de')}</strong></p>
+            <p>Nach dem Verpacken: <a href="https://www.manfredzak.com/admin/orders">Bestellungen öffnen</a> und „Versendet“ wählen.</p>
+          </div>`,
+          ...attachments,
+        });
       } catch (emailError) {
-        console.error('Error sending emails via Resend:', emailError);
-        // Continue - payment was successful even if email fails
+        console.error('Error sending admin email:', emailError);
       }
 
     } catch (error) {

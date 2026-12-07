@@ -1,7 +1,7 @@
 import { NextResponse } from 'next/server';
 import Stripe from 'stripe';
 import { createClient } from '@supabase/supabase-js';
-import { normalizeAccessCode } from '@/app/lib/reservations';
+import { CartError, loadCartItems } from '@/app/lib/checkoutItems';
 
 const stripe = new Stripe(process.env.STRIPE_SECRET_KEY);
 
@@ -9,41 +9,6 @@ const supabase = createClient(
   process.env.NEXT_PUBLIC_SUPABASE_URL,
   process.env.SUPABASE_SERVICE_ROLE_KEY
 );
-
-// Re-checks the cart against the database: sold/offline paintings can't be
-// bought, and a reserved painting only with its customer's access code.
-// Returns an error message, or null when the cart is fine.
-async function validateCart(items) {
-  const ids = items.map((item) => item.id).filter((id) => id != null);
-  if (!ids.length) return null;
-
-  const { data: products, error } = await supabase
-    .from('products')
-    .select('id, name, sold, offline, reserved')
-    .in('id', ids);
-  if (error) throw error;
-
-  const { data: reservations, error: reservationsError } = await supabase
-    .from('product_reservations')
-    .select('product_id, access_code')
-    .in('product_id', ids);
-  if (reservationsError) throw reservationsError;
-
-  for (const item of items) {
-    const product = products.find((p) => p.id === item.id);
-    if (!product) continue;
-    if (product.sold || product.offline) {
-      return `"${product.name}" is no longer available.`;
-    }
-    if (product.reserved) {
-      const reservation = reservations.find((r) => r.product_id === product.id);
-      if (!reservation || reservation.access_code !== normalizeAccessCode(item.reservation_code)) {
-        return `"${product.name}" is reserved for another customer.`;
-      }
-    }
-  }
-  return null;
-}
 
 // Returns the confirmed email of the logged-in customer, verified with
 // Supabase from the access token, or null for guests.
@@ -60,25 +25,23 @@ export async function POST(request) {
     const { items, language = 'de' } = await request.json();
     const customerEmail = await getCustomerEmail(request);
 
-    const cartError = await validateCart(items);
-    if (cartError) {
-      return NextResponse.json({ error: cartError }, { status: 409 });
-    }
+    // Names, prices and quantities come from the database, not from the request
+    const cartItems = await loadCartItems(supabase, items);
 
     // Determine locale for Stripe Checkout
     const locale = language === 'de' ? 'de' : 'en';
 
     const session = await stripe.checkout.sessions.create({
       payment_method_types: ['card', 'paypal', 'amazon_pay', 'klarna'],
-      line_items: items.map(item => ({
+      line_items: cartItems.map(item => ({
         price_data: {
           currency: 'eur',
           product_data: {
             name: item.name,
-            images: [item.image],
-            description: item.description || '',
+            ...(item.image && { images: [item.image] }),
+            ...(item.description && { description: item.description }),
             // Lets the webhook mark the product sold / reduce stock after payment
-            ...(item.id != null && { metadata: { product_id: String(item.id) } }),
+            metadata: { product_id: String(item.id) },
           },
           unit_amount: Math.round(item.price * 100), // Stripe uses cents
         },
@@ -112,6 +75,9 @@ export async function POST(request) {
 
     return NextResponse.json({ sessionId: session.id, url: session.url });
   } catch (err) {
+    if (err instanceof CartError) {
+      return NextResponse.json({ error: err.message }, { status: 409 });
+    }
     console.error('Stripe checkout error:', err);
     return NextResponse.json({ error: err.message }, { status: 500 });
   }

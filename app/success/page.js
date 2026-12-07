@@ -21,8 +21,7 @@ export default function SuccessPage() {
     en: {
       title: 'Order Confirmed!',
       subtitle: 'Thank you for your purchase',
-      message: 'Your order has been successfully processed. You will receive a confirmation email shortly with your order details and tracking information.',
-      orderNumber: 'Order Number',
+      message: 'Your order has been successfully processed. You will receive a confirmation email shortly with your order details and invoice. The tracking number follows once your artwork has been shipped.',
       whatNext: 'What happens next?',
       step1Title: 'Order Confirmation',
       step1Desc: 'You will receive an email confirmation with your order details.',
@@ -40,8 +39,7 @@ export default function SuccessPage() {
     de: {
       title: 'Bestellung Bestätigt!',
       subtitle: 'Vielen Dank für Ihren Einkauf',
-      message: 'Ihre Bestellung wurde erfolgreich verarbeitet. Sie erhalten in Kürze eine Bestätigungs-E-Mail mit Ihren Bestelldetails und Tracking-Informationen.',
-      orderNumber: 'Bestellnummer',
+      message: 'Ihre Bestellung wurde erfolgreich verarbeitet. Sie erhalten in Kürze eine Bestätigungs-E-Mail mit Ihren Bestelldetails und der Rechnung. Die Sendungsnummer folgt, sobald Ihr Werk unterwegs ist.',
       whatNext: 'Wie geht es weiter?',
       step1Title: 'Bestellbestätigung',
       step1Desc: 'Sie erhalten eine E-Mail mit Ihren Bestelldetails.',
@@ -73,12 +71,6 @@ export default function SuccessPage() {
           <p className="text-gray-700 max-w-2xl mx-auto leading-relaxed">
             {t.message}
           </p>
-        </div>
-
-        {/* Order Number (Optional - you can add order ID from Stripe) */}
-        <div className="bg-white rounded-lg shadow-sm p-6 mb-8 text-center">
-          <p className="text-sm text-gray-600 mb-2">{t.orderNumber}</p>
-          <p className="text-2xl font-light text-gray-900">#ORD-{Date.now().toString().slice(-8)}</p>
         </div>
 
         {/* What's Next Steps */}

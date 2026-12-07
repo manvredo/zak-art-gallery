@@ -1,6 +1,7 @@
 "use client";
 
-import { useEffect, useState } from 'react';
+import { Fragment, useEffect, useState } from 'react';
+import ShipOrder from './ShipOrder';
 import { supabase } from '@/app/lib/supabaseClient';
 import { useRouter } from 'next/navigation';
 import { LogOut, Eye } from 'lucide-react';
@@ -11,6 +12,7 @@ export default function AdminOrdersPage() {
   const [loading, setLoading] = useState(true);
   const [user, setUser] = useState(null);
   const [authLoading, setAuthLoading] = useState(true);
+  const [openId, setOpenId] = useState(null);
 
   useEffect(() => {
     checkAuth();
@@ -75,7 +77,7 @@ export default function AdminOrdersPage() {
         <div className="mb-8 flex justify-between items-center">
           <div>
             <h1 className="text-3xl font-light text-gray-900 mb-2">Bestellungen</h1>
-            <p className="text-gray-600">Alle Kundenbestellungen im Überblick</p>
+            <p className="text-gray-600">Alle Kundenbestellungen im Überblick. Zeile anklicken für Adresse und Versand.</p>
           </div>
           <div className="flex items-center gap-4">
             <a
@@ -119,7 +121,8 @@ export default function AdminOrdersPage() {
               </thead>
               <tbody className="bg-white divide-y divide-gray-200">
                 {orders.map((order) => (
-                  <tr key={order.id}>
+                  <Fragment key={order.id}>
+                  <tr className="cursor-pointer hover:bg-gray-50" onClick={() => setOpenId(openId === order.id ? null : order.id)}>
                     <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-900">
                       {new Date(order.created_at).toLocaleDateString('de-DE')}
                     </td>
@@ -138,6 +141,14 @@ export default function AdminOrdersPage() {
                       </span>
                     </td>
                   </tr>
+                  {openId === order.id && (
+                    <tr>
+                      <td colSpan={5} className="px-6 py-4 bg-gray-50">
+                        <ShipOrder order={order} onShipped={fetchOrders} />
+                      </td>
+                    </tr>
+                  )}
+                  </Fragment>
                 ))}
               </tbody>
             </table>

@@ -3,12 +3,14 @@
 import { useState } from 'react';
 import CartPage from '@/app/components/CartPage';
 import { useCart } from '@/app/context/CartContext';
+import { useLanguage } from '@/app/context/LanguageContext';
 import { supabase } from '@/app/lib/supabaseClient';
 
 export default function Cart() {
   const [checkoutLoading, setCheckoutLoading] = useState(false);
   const [checkoutError, setCheckoutError] = useState(null);
   const { cart } = useCart();
+  const { language } = useLanguage();
 
   const handleCheckout = async () => {
     try {
@@ -24,7 +26,7 @@ export default function Cart() {
           'Content-Type': 'application/json',
           ...(session?.access_token && { Authorization: `Bearer ${session.access_token}` }),
         },
-        body: JSON.stringify({ items: cart }),
+        body: JSON.stringify({ items: cart, language }),
       });
 
       if (!response.ok) {
