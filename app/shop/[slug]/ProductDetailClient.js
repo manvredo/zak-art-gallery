@@ -60,7 +60,7 @@ export default function ProductDetailClient({ product }) {
               <Countdown endDate={offer.endDate} onExpire={() => setOffer(null)} className="text-amber-700" size="lg" />
             </div>
           )}
-          <p className="text-sm text-gray-600 mb-4">{pm.inclVAT}</p>
+          <p className="text-sm text-gray-600 mb-4">{pm.inclVAT} · {String(locale).startsWith('de') ? 'Kostenloser versicherter Versand in Deutschland und Europa' : 'Free insured shipping in Germany and Europe'}</p>
         </>
       )}
 

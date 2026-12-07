@@ -13,6 +13,7 @@ export default function AdminOrdersPage() {
   const [user, setUser] = useState(null);
   const [authLoading, setAuthLoading] = useState(true);
   const [openId, setOpenId] = useState(null);
+  const [loadError, setLoadError] = useState('');
 
   useEffect(() => {
     checkAuth();
@@ -46,15 +47,16 @@ export default function AdminOrdersPage() {
   };
 
   const fetchOrders = async () => {
-    const { data, error } = await supabase
-      .from('orders')
-      .select('*')
-      .order('created_at', { ascending: false });
-
-    if (error) {
-      console.error('Error:', error);
+    const { data: { session } } = await supabase.auth.getSession();
+    const response = await fetch('/api/admin/ship', {
+      headers: { Authorization: `Bearer ${session?.access_token}` },
+    });
+    const data = await response.json().catch(() => ({}));
+    if (response.ok) {
+      setOrders(data.orders);
+      setLoadError('');
     } else {
-      setOrders(data);
+      setLoadError(data.error || `Fehler ${response.status}`);
     }
     setLoading(false);
   };
@@ -105,7 +107,7 @@ export default function AdminOrdersPage() {
           <p>Loading...</p>
         ) : orders.length === 0 ? (
           <div className="bg-white rounded-lg shadow-sm p-8 text-center">
-            <p className="text-gray-600">Noch keine Bestellungen</p>
+            <p className="text-gray-600">{loadError || 'Noch keine Bestellungen'}</p>
           </div>
         ) : (
           <div className="bg-white rounded-lg shadow-sm overflow-hidden">

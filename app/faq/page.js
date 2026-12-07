@@ -40,15 +40,15 @@ export default function FAQPage() {
           faqs: [
             {
               question: 'Wie lange dauert der Versand?',
-              answer: 'Standardversand dauert 5-7 Werktage. Expressversand ist in 2-3 Werktagen möglich. Bei personalisierten Kunstwerken kann die Lieferzeit länger sein.'
+              answer: 'Innerhalb Deutschlands 2-5 Werktage, innerhalb Europas 5-10 Werktage. Bei Auftragsarbeiten kann es länger dauern.'
             },
             {
               question: 'Wie hoch sind die Versandkosten?',
-              answer: 'Der Standardversand ist ab einem Bestellwert von 500€ kostenlos. Darunter berechnen wir 9,90€. Expressversand kostet 29€.'
+              answer: 'Der versicherte Versand ist in Deutschland und Europa kostenlos.'
             },
             {
               question: 'Liefern Sie international?',
-              answer: 'Ja, wir liefern weltweit. Die Versandkosten variieren je nach Zielland. Bitte beachten Sie, dass Zollgebühren vom Käufer zu tragen sind.'
+              answer: 'Innerhalb Europas ja, kostenlos. Für die USA und andere Länder schreiben Sie bitte vorher an info@manfredzak.com. Zollgebühren trägt der Käufer.'
             },
             {
               question: 'Wie wird das Kunstwerk verpackt?',
@@ -144,15 +144,15 @@ export default function FAQPage() {
           faqs: [
             {
               question: 'How long does shipping take?',
-              answer: 'Standard shipping takes 5-7 business days. Express shipping is possible in 2-3 business days. Personalized artworks may take longer.'
+              answer: '2-5 business days within Germany, 5-10 business days within Europe. Commissioned works may take longer.'
             },
             {
               question: 'What are the shipping costs?',
-              answer: 'Standard shipping is free for orders over €500. Below that, we charge €9.90. Express shipping costs €29.'
+              answer: 'Insured shipping is free within Germany and Europe.'
             },
             {
               question: 'Do you deliver internationally?',
-              answer: 'Yes, we deliver worldwide. Shipping costs vary by destination. Please note that customs fees are the buyer\'s responsibility.'
+              answer: 'Free within Europe. For the USA and other countries please write to info@manfredzak.com first. Customs fees are paid by the buyer.'
             },
             {
               question: 'How is the artwork packaged?',

@@ -53,7 +53,12 @@ export async function POST(request) {
       cancel_url: `${request.headers.get('origin')}/cart?canceled=true`,
       locale: locale,
       shipping_address_collection: {
-        allowed_countries: ['DE', 'AT', 'CH', 'FR', 'IT', 'NL', 'BE', 'ES', 'PT', 'GB', 'US']
+        // Free shipping covers Germany and Europe; other countries on request
+        allowed_countries: [
+          'DE', 'AT', 'BE', 'BG', 'HR', 'CY', 'CZ', 'DK', 'EE', 'FI', 'FR', 'GR', 'HU', 'IE', 'IT',
+          'LV', 'LT', 'LU', 'MT', 'NL', 'PL', 'PT', 'RO', 'SK', 'SI', 'ES', 'SE',
+          'CH', 'GB', 'NO', 'IS', 'LI',
+        ]
       },
       // Automatically create invoice with receipt for customer
       invoice_creation: {

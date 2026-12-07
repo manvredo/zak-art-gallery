@@ -21,17 +21,15 @@ export default function ShippingPage() {
           icon: Truck,
           title: 'Versandoptionen',
           items: [
-            'Standardversand Deutschland (5-7 Werktage) - 15€',
-            'Standardversand ab 500€ Warenwert - Kostenlos',
-            'Expressversand (2-3 Werktage) - 45€',
-            'Overnight Express (1 Werktag) - 75€',
-            'Persönliche Übergabe in Berlin nach Vereinbarung - Kostenlos'
+            'Deutschland: kostenlos und versichert (2-5 Werktage)',
+            'Europa: kostenlos und versichert (5-10 Werktage)',
+            'Persönliche Übergabe nach Vereinbarung'
           ]
         },
         {
           icon: Globe,
           title: 'Internationaler Versand',
-          text: 'Wir versenden weltweit. Die Versandkosten variieren je nach Zielland:\n• Europa: ab 35€\n• Übersee: ab 60€\n\nAlle Sendungen sind vollständig versichert. Zollgebühren und Einfuhrsteuern sind vom Käufer zu tragen. Für genaue Kosten und Lieferzeiten kontaktieren Sie uns bitte vor der Bestellung.'
+          text: 'Der kostenlose Versand gilt für Deutschland und Europa. In Länder außerhalb der EU (zum Beispiel Schweiz oder Großbritannien) können Zollgebühren und Einfuhrsteuern anfallen, die der Käufer trägt.\n\nFür Lieferungen in die USA und andere Länder außerhalb Europas schreiben Sie mir bitte vor der Bestellung an info@manfredzak.com. Ich nenne Ihnen dann Kosten und Lieferzeit.'
         },
         {
           icon: Shield,
@@ -69,17 +67,15 @@ export default function ShippingPage() {
           icon: Truck,
           title: 'Shipping Options',
           items: [
-            'Standard Shipping Germany (5-7 business days) - €15',
-            'Standard Shipping over €500 - Free',
-            'Express Shipping (2-3 business days) - €45',
-            'Overnight Express (1 business day) - €75',
-            'Personal handover in Berlin by appointment - Free'
+            'Germany: free and insured (2-5 business days)',
+            'Europe: free and insured (5-10 business days)',
+            'Personal handover by appointment'
           ]
         },
         {
           icon: Globe,
           title: 'International Shipping',
-          text: 'We ship worldwide. Shipping costs vary by destination:\n• Europe: from €35\n• Overseas: from €60\n\nAll shipments are fully insured. Customs fees and import taxes are the responsibility of the buyer. Please contact us before ordering for exact costs and delivery times.'
+          text: 'Free shipping applies to Germany and Europe. Deliveries to countries outside the EU (for example Switzerland or the United Kingdom) may incur customs fees and import taxes, which are paid by the buyer.\n\nFor deliveries to the USA and other countries outside Europe, please write to info@manfredzak.com before ordering. I will tell you the cost and delivery time.'
         },
         {
           icon: Shield,

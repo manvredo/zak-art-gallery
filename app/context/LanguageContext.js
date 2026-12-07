@@ -59,7 +59,7 @@ const translations = {
       empty: 'Your cart is empty', 
       continueShopping: 'Continue Shopping', 
       subtotal: 'Subtotal', 
-      shipping: 'Shipping costs calculated at checkout', 
+      shipping: 'Free insured shipping in Germany and Europe', 
       checkout: 'Proceed to Checkout', 
       remove: 'Remove', 
       processing: 'Processing...' 
@@ -471,7 +471,7 @@ const translations = {
       empty: 'Ihr Warenkorb ist leer', 
       continueShopping: 'Weiter einkaufen', 
       subtotal: 'Zwischensumme', 
-      shipping: 'Versandkosten werden beim Checkout berechnet', 
+      shipping: 'Kostenloser versicherter Versand in Deutschland und Europa', 
       checkout: 'Zur Kasse', 
       remove: 'Entfernen', 
       processing: 'Verarbeitung...' 

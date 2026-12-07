@@ -30,13 +30,20 @@ async function loadOrder(id) {
   };
 }
 
-// Details for one order: what was bought, where it goes, whether it was shipped.
+// Without id: all orders (the table is closed to the browser).
+// With id: what was bought, where it goes, whether it was shipped.
 export async function GET(request) {
   try {
     if (!(await getAdmin(supabase, request))) {
       return NextResponse.json({ error: 'Nicht erlaubt' }, { status: 403 });
     }
-    const { items, shipping, session } = await loadOrder(new URL(request.url).searchParams.get('id'));
+    const id = new URL(request.url).searchParams.get('id');
+    if (!id) {
+      const { data: orders, error } = await supabase.from('orders').select('*').order('created_at', { ascending: false });
+      if (error) throw error;
+      return NextResponse.json({ orders });
+    }
+    const { items, shipping, session } = await loadOrder(id);
     const meta = session.payment_intent?.metadata || {};
     return NextResponse.json({
       items: items.map((item) => `${item.description} × ${item.quantity}`),

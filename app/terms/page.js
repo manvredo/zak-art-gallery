@@ -21,7 +21,7 @@ export default function TermsPage() {
           </section>
           <section className="border-t border-gray-200 pt-8">
             <h2 className="text-2xl font-light text-gray-900 mb-4">3. Prices and Payment Terms</h2>
-            <p className="text-gray-700 leading-relaxed mb-4">All prices stated are final prices including statutory VAT. Shipping costs are calculated separately and displayed before completing the order.</p>
+            <p className="text-gray-700 leading-relaxed mb-4">All prices stated are final prices including statutory VAT. Shipping within Germany and Europe is free of charge. Deliveries to other countries are agreed individually before the order.</p>
             <h3 className="text-xl font-light text-gray-900 mb-3 mt-6">Accepted Payment Methods (processed via Stripe):</h3>
             <ul className="list-disc list-inside text-gray-700 space-y-2 ml-4">
               <li>Credit card (Visa, Mastercard)</li>
@@ -104,7 +104,7 @@ export default function TermsPage() {
           </section>
           <section className="border-t border-gray-200 pt-8">
             <h2 className="text-2xl font-light text-gray-900 mb-4">3. Preise und Zahlungsbedingungen</h2>
-            <p className="text-gray-700 leading-relaxed mb-4">Alle angegebenen Preise sind Endpreise inklusive gesetzlicher Mehrwertsteuer. Versandkosten werden separat berechnet und vor Abschluss der Bestellung angezeigt.</p>
+            <p className="text-gray-700 leading-relaxed mb-4">Alle angegebenen Preise sind Endpreise inklusive gesetzlicher Mehrwertsteuer. Der Versand innerhalb Deutschlands und Europas ist kostenlos. Lieferungen in andere Länder werden vor der Bestellung einzeln vereinbart.</p>
             <h3 className="text-xl font-light text-gray-900 mb-3 mt-6">Akzeptierte Zahlungsmethoden (abgewickelt über Stripe):</h3>
             <ul className="list-disc list-inside text-gray-700 space-y-2 ml-4">
               <li>Kreditkarte (Visa, Mastercard)</li>
