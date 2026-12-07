@@ -113,7 +113,7 @@ export default function RootLayout({ children }) {
                 "@type": "Person",
                 "name": "Manfred Zak",
                 "jobTitle": "Fine Artist",
-                "url": "https://www.manfredzak.com/vita"
+                "url": "https://www.manfredzak.com/about"
               },
               "contactPoint": {
                 "@type": "ContactPoint",

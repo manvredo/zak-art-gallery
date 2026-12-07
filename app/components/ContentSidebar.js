@@ -2,7 +2,7 @@
 import { useState, useEffect } from 'react';
 import Link from 'next/link';
 import { usePathname, useRouter } from 'next/navigation';
-import { Search, Film, Megaphone, Lock, User } from 'lucide-react';
+import { Search, Film, Megaphone, Lock } from 'lucide-react';
 import { useLanguage } from '@/app/context/LanguageContext';
 import { supabase } from '@/app/lib/supabaseClient';
 
@@ -139,16 +139,6 @@ export default function ContentSidebar({ currentCategory = null, onSearch = null
                 })}
               </>
             )}
-            
-            {/* Vita Link - immer anzeigen */}
-            <Link
-              href="/vita"
-              className="elegant-category-link"
-              style={{ marginTop: '1rem' }}
-            >
-              <User size={20} strokeWidth={2} />
-              <span>{language === 'de' ? 'Künstler Vita' : 'Artist Bio'}</span>
-            </Link>
           </nav>
         </div>
       </div>

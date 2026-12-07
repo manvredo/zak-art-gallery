@@ -10,6 +10,10 @@ const nextConfig = {
       },
     ],
   },
+  // The old vita page is gone, its content lives on /about
+  async redirects() {
+    return [{ source: '/vita', destination: '/about', permanent: true }]
+  },
   outputFileTracingRoot: __dirname,
   // Fonts and logo are read from disk when the webhook builds the invoice PDF
   outputFileTracingIncludes: {

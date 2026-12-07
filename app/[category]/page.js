@@ -169,15 +169,6 @@ export default function CategoryPage() {
                       <span className="font-medium">{categoryLabels[cat]}</span>
                     </Link>
                   ))}
-                  
-                  {/* Vita Link */}
-                  <Link
-                    href="/vita"
-                    className="flex items-center gap-3 px-4 py-3 rounded-lg transition-all text-gray-700 hover:bg-gray-50 hover:translate-x-1 border-t border-gray-100 mt-4 pt-4"
-                  >
-                    <span className="text-2xl">👤</span>
-                    <span className="font-medium">Künstler Vita</span>
-                  </Link>
                 </nav>
               </div>
 
