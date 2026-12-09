@@ -196,8 +196,8 @@ export async function createInvoicePdf(order) {
 
   // ---- Title + paid badge ----
   y = PAGE_HEIGHT - MARGIN - logoSize - 52;
-  text('Rechnung', MARGIN, y, { font: serif, size: 30 });
-  text('Invoice', MARGIN + serif.widthOfTextAtSize('Rechnung', 30) + 10, y, { font: serifItalic, size: 18, color: ACCENT });
+  text('Rechnung', MARGIN, y, { font: sans, size: 18 });
+  text('Invoice', MARGIN + sans.widthOfTextAtSize('Rechnung', 18) + 8, y, { font: sans, size: 11, color: ACCENT });
 
   const badge = 'BEZAHLT · PAID';
   const badgeWidth = sansBold.widthOfTextAtSize(badge, 8) + 1.5 * (badge.length - 1) + 24;
