@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from 'react';
 import { supabase } from '@/app/lib/supabaseClient';
+import { isAdminUser } from '@/app/lib/adminClient';
 import { useRouter } from 'next/navigation';
 import { LogOut, Eye, Check, Trash2, Star } from 'lucide-react';
 
@@ -34,7 +35,7 @@ export default function AdminReviewsPage() {
   const checkAuth = async () => {
     try {
       const { data: { user }, error } = await supabase.auth.getUser();
-      if (error || !user) {
+      if (error || !user || !isAdminUser(user)) {
         router.push('/admin');
         return;
       }

@@ -3,6 +3,7 @@
 import { Fragment, useEffect, useState } from 'react';
 import ShipOrder from './ShipOrder';
 import { supabase } from '@/app/lib/supabaseClient';
+import { isAdminUser } from '@/app/lib/adminClient';
 import { useRouter } from 'next/navigation';
 import { LogOut, Eye } from 'lucide-react';
 
@@ -23,8 +24,8 @@ export default function AdminOrdersPage() {
     try {
       const { data: { user }, error } = await supabase.auth.getUser();
 
-      if (error || !user) {
-        router.push('/admin/login');
+      if (error || !user || !isAdminUser(user)) {
+        router.push('/admin');
         return;
       }
 
@@ -33,14 +34,14 @@ export default function AdminOrdersPage() {
       fetchOrders();
     } catch (error) {
       console.error('Auth check error:', error);
-      router.push('/admin/login');
+      router.push('/admin');
     }
   };
 
   const handleLogout = async () => {
     try {
       await supabase.auth.signOut();
-      router.push('/admin/login');
+      router.push('/admin');
     } catch (error) {
       console.error('Logout error:', error);
     }

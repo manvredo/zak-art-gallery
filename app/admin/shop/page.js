@@ -2,6 +2,7 @@
 
 import React, { useState, useEffect } from 'react';
 import { supabase } from '@/app/lib/supabaseClient';
+import { isAdminUser } from '@/app/lib/adminClient';
 import { useRouter } from 'next/navigation';
 import { Trash2, Edit2, Plus, Save, X, Upload, Image as ImageIcon, ArrowUp, ArrowDown } from 'lucide-react';
 import { CldUploadWidget, getCldImageUrl } from 'next-cloudinary';
@@ -137,8 +138,8 @@ export default function AdminProductsPage() {
     try {
       const { data: { user }, error } = await supabase.auth.getUser();
       
-      if (error || !user) {
-        router.push('/admin/login');
+      if (error || !user || !isAdminUser(user)) {
+        router.push('/admin');
         return;
       }
 
@@ -147,7 +148,7 @@ export default function AdminProductsPage() {
       fetchProducts();
     } catch (error) {
       console.error('Auth check error:', error);
-      router.push('/admin/login');
+      router.push('/admin');
     }
   };
 
@@ -407,6 +408,9 @@ export default function AdminProductsPage() {
       if (error) {
         console.error('Error updating product:', error);
         alert('Error updating product: ' + error.message);
+      } else if (!data || data.length === 0) {
+        // The database refuses writes from non-admin accounts without an error.
+        alert('Nicht gespeichert: keine Berechtigung (bitte mit dem Admin-Konto anmelden).');
       } else {
         console.log('Update successful:', data);
         await ensureCatalogEntry(editingId, productData);

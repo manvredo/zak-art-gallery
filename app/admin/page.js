@@ -5,6 +5,7 @@ import { useRouter } from 'next/navigation';
 import { supabase } from '@/app/lib/supabaseClient';
 import { ShoppingCart, Package, BookOpen, Star, CalendarCheck, Eye, EyeOff } from 'lucide-react';
 import Link from 'next/link';
+import { isAdminUser } from '@/app/lib/adminClient';
 
 export default function AdminPage() {
   const router = useRouter();
@@ -60,6 +61,27 @@ export default function AdminPage() {
     return (
       <div className="min-h-screen flex items-center justify-center">
         <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-gray-900"></div>
+      </div>
+    );
+  }
+
+  // ——— Logged in, but not the shop owner ———
+  if (user && !isAdminUser(user)) {
+    return (
+      <div className="min-h-screen flex items-center justify-center px-4">
+        <div className="max-w-md w-full bg-white rounded-xl border border-gray-200 p-8 text-center">
+          <h1 className="text-2xl font-light text-gray-900 mb-3">Kein Admin-Konto</h1>
+          <p className="text-gray-600 text-sm mb-6">
+            Du bist als {user.email} angemeldet. Der Admin-Bereich ist nur für das Konto des Shop-Inhabers.
+            Bitte abmelden und mit dem Admin-Konto anmelden.
+          </p>
+          <button
+            onClick={handleLogout}
+            className="px-6 py-2 bg-gray-900 text-white text-sm rounded hover:bg-gray-700 transition"
+          >
+            Abmelden
+          </button>
+        </div>
       </div>
     );
   }

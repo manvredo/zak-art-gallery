@@ -4,6 +4,7 @@ import { useState, useEffect } from 'react';
 import { useRouter } from 'next/navigation';
 import Link from 'next/link';
 import { supabase } from '@/app/lib/supabaseClient';
+import { isAdminUser } from '@/app/lib/adminClient';
 import { ArrowLeft, LogOut, Plus, Trash2 } from 'lucide-react';
 
 // Private work plan: daily structure, weekly evening plan and pomodoro timer
@@ -111,7 +112,7 @@ export default function AdminArbeitsplanPage() {
   const checkAuth = async () => {
     try {
       const { data: { user }, error } = await supabase.auth.getUser();
-      if (error || !user) {
+      if (error || !user || !isAdminUser(user)) {
         router.push('/admin');
         return;
       }

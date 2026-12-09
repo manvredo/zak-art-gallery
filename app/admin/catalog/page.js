@@ -2,6 +2,7 @@
 
 import { useState, useEffect, useCallback } from 'react';
 import { supabase } from '@/app/lib/supabaseClient';
+import { isAdminUser } from '@/app/lib/adminClient';
 import { useRouter } from 'next/navigation';
 import { LogOut, Eye, Plus, Trash2, Edit2, Save, X, Upload, Image as ImageIcon } from 'lucide-react';
 import { CldUploadWidget } from 'next-cloudinary';
@@ -50,8 +51,8 @@ export default function AdminCatalogPage() {
   const checkAuth = async () => {
     try {
       const { data: { user }, error } = await supabase.auth.getUser();
-      if (error || !user) {
-        router.push('/admin/login');
+      if (error || !user || !isAdminUser(user)) {
+        router.push('/admin');
         return;
       }
       setUser(user);
@@ -59,13 +60,13 @@ export default function AdminCatalogPage() {
       fetchAll();
     } catch (error) {
       console.error('Auth check error:', error);
-      router.push('/admin/login');
+      router.push('/admin');
     }
   };
 
   const handleLogout = async () => {
     await supabase.auth.signOut();
-    router.push('/admin/login');
+    router.push('/admin');
   };
 
   const fetchAll = async () => {
