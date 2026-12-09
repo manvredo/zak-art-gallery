@@ -20,7 +20,7 @@ export default function RegisterPage() {
   const [showPassword, setShowPassword] = useState(false);
   const [showConfirmPassword, setShowConfirmPassword] = useState(false);
   const router = useRouter();
-  const { t } = useLanguage();
+  const { t, language } = useLanguage();
 
   const handleRegister = async (e) => {
     e.preventDefault();
@@ -51,6 +51,8 @@ export default function RegisterPage() {
         options: {
           data: {
             full_name: formData.name.trim(),
+            // Sprache fuer die Bestaetigungsmail (Supabase-Vorlage: .Data.lang)
+            lang: language === 'de' ? 'de' : 'en',
           },
           emailRedirectTo: 'https://manfredzak.com/profile'
         }

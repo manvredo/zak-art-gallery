@@ -1,0 +1,40 @@
+<!-- Supabase Dashboard > Authentication > Email Templates > "Confirm signup" -->
+<!-- Betreff (Subject), dort ebenfalls einfuegen:
+{{ if eq .Data.lang "de" }}Willkommen bei ZAK Fine Art - bitte E-Mail-Adresse bestaetigen{{ else }}Welcome to ZAK Fine Art - please confirm your email{{ end }}
+-->
+<!DOCTYPE html>
+<html>
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"></head>
+<body style="margin:0;padding:0;background:#efeeee;">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#efeeee;">
+<tr><td align="center" style="padding:32px 12px;">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:600px;background:#ffffff;">
+  <tr><td align="center" style="padding:36px 32px 20px;border-bottom:1px solid #d9d4d2;">
+    <div style="font:600 20px Vollkorn, Georgia, 'Times New Roman', serif;letter-spacing:5px;color:#292e36;">ZAK FINE ART</div>
+  </td></tr>
+  <tr><td style="padding:32px;">
+{{ if eq .Data.lang "de" }}
+    <h1 style="margin:0 0 20px;font:normal 28px/1.25 Vollkorn, Georgia, serif;color:#292e36;">Willkommen.</h1>
+    <p style="margin:0 0 16px;font:15px/1.65 Inter, Helvetica, Arial, sans-serif;color:#292e36;">Guten Tag{{ if .Data.full_name }} {{ .Data.full_name }}{{ end }},</p>
+    <p style="margin:0 0 16px;font:15px/1.65 Inter, Helvetica, Arial, sans-serif;color:#292e36;">vielen Dank für Ihre Registrierung. Bitte bestätigen Sie Ihre E-Mail-Adresse, damit Sie die Sammlung ansehen, Favoriten speichern und bestellen können.</p>
+    <p style="margin:24px 0;"><a href="{{ .ConfirmationURL }}" style="display:inline-block;padding:12px 28px;background:#292e36;color:#ffffff;text-decoration:none;font:14px Inter, Helvetica, Arial, sans-serif;">E-Mail-Adresse bestätigen</a></p>
+    <p style="margin:0 0 16px;font:13px/1.65 Inter, Helvetica, Arial, sans-serif;color:#56697f;">Wenn Sie sich nicht registriert haben, können Sie diese E-Mail ignorieren.</p>
+    <p style="margin:0 0 16px;font:15px/1.65 Inter, Helvetica, Arial, sans-serif;color:#292e36;">Herzliche Grüße<br>Manfred Zak</p>
+{{ else }}
+    <h1 style="margin:0 0 20px;font:normal 28px/1.25 Vollkorn, Georgia, serif;color:#292e36;">Welcome.</h1>
+    <p style="margin:0 0 16px;font:15px/1.65 Inter, Helvetica, Arial, sans-serif;color:#292e36;">Dear{{ if .Data.full_name }} {{ .Data.full_name }}{{ else }} customer{{ end }},</p>
+    <p style="margin:0 0 16px;font:15px/1.65 Inter, Helvetica, Arial, sans-serif;color:#292e36;">Thank you for creating an account. Please confirm your email address to access the collection, save favorites, and place orders.</p>
+    <p style="margin:24px 0;"><a href="{{ .ConfirmationURL }}" style="display:inline-block;padding:12px 28px;background:#292e36;color:#ffffff;text-decoration:none;font:14px Inter, Helvetica, Arial, sans-serif;">Confirm email</a></p>
+    <p style="margin:0 0 16px;font:13px/1.65 Inter, Helvetica, Arial, sans-serif;color:#56697f;">If you did not sign up, you can ignore this email.</p>
+    <p style="margin:0 0 16px;font:15px/1.65 Inter, Helvetica, Arial, sans-serif;color:#292e36;">Warm regards,<br>Manfred Zak</p>
+{{ end }}
+  </td></tr>
+  <tr><td align="center" style="padding:24px 32px;border-top:1px solid #d9d4d2;font:12px/1.7 Inter, Helvetica, Arial, sans-serif;color:#56697f;">
+    ZAK Fine Art · Manfred Zak · Rudolf-Breitscheid-Str. 24 · 17326 Brüssow<br>
+    <a href="https://www.manfredzak.com" style="color:#56697f;">manfredzak.com</a>
+  </td></tr>
+</table>
+</td></tr>
+</table>
+</body>
+</html>
