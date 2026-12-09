@@ -60,6 +60,13 @@ export default function RegisterPage() {
 
       if (error) throw error;
 
+      // Supabase meldet bei einer schon vorhandenen Adresse keinen Fehler
+      // (Schutz vor Adress-Ausspaehen), liefert aber einen Nutzer ohne Identitaeten.
+      if (data?.user && Array.isArray(data.user.identities) && data.user.identities.length === 0) {
+        setError(t.auth.errors.emailAlreadyExists);
+        return;
+      }
+
       // Erfolg! Weiterleitung zur E-Mail-Bestätigungsseite
       router.push('/verify-email');
 

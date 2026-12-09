@@ -276,7 +276,7 @@ const translations = {
         registrationFailed: 'Registration failed. Please try again.',
         emailNotConfirmed: 'Email not confirmed. Please check your inbox.',
         genericError: 'An error occurred. Please try again.',
-        emailAlreadyExists: 'This email address is already registered.',
+        emailAlreadyExists: 'This email address is already registered. Please log in or reset your password.',
         invalidCredentials: 'Invalid credentials. Please check your email and password.',
         weakPassword: 'Password is too weak. Use at least 6 characters.',
         invalidEmail: 'Invalid email address.'
@@ -688,7 +688,7 @@ const translations = {
         registrationFailed: 'Registrierung fehlgeschlagen. Bitte versuchen Sie es erneut.',
         emailNotConfirmed: 'E-Mail nicht bestätigt. Bitte prüfen Sie Ihr Postfach.',
         genericError: 'Ein Fehler ist aufgetreten. Bitte versuchen Sie es erneut.',
-        emailAlreadyExists: 'Diese E-Mail-Adresse ist bereits registriert.',
+        emailAlreadyExists: 'Diese E-Mail-Adresse ist bereits registriert. Bitte melden Sie sich an oder setzen Sie Ihr Passwort zurück.',
         invalidCredentials: 'Ungültige Anmeldedaten. Bitte überprüfen Sie E-Mail und Passwort.',
         weakPassword: 'Passwort ist zu schwach. Verwenden Sie mindestens 6 Zeichen.',
         invalidEmail: 'Ungültige E-Mail-Adresse.'
