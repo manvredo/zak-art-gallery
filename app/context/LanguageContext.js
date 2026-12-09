@@ -1,6 +1,6 @@
 ﻿"use client";
 
-import React, { createContext, useContext, useState } from 'react';
+import React, { createContext, useContext, useState, useEffect } from 'react';
 
 const LanguageContext = createContext();
 
@@ -831,10 +831,29 @@ const translations = {
 };
 
 export function LanguageProvider({ children }) {
-  const [language, setLanguage] = useState('en'); // English as default
+  const [language, setLanguage] = useState('en'); // English until the visitor's language is known
+
+  // After the first render: a language the visitor chose before wins,
+  // otherwise follow the browser language (German browsers start in German).
+  useEffect(() => {
+    try {
+      const saved = window.localStorage.getItem('zak-language');
+      if (saved === 'de' || saved === 'en') {
+        setLanguage(saved);
+      } else if ((navigator.language || '').toLowerCase().startsWith('de')) {
+        setLanguage('de');
+      }
+    } catch (e) {
+      // storage blocked: stay with the default
+    }
+  }, []);
 
   const toggleLanguage = () => {
-    setLanguage(prev => prev === 'en' ? 'de' : 'en');
+    setLanguage(prev => {
+      const next = prev === 'en' ? 'de' : 'en';
+      try { window.localStorage.setItem('zak-language', next); } catch (e) { /* ignore */ }
+      return next;
+    });
   };
 
   const t = translations[language];
